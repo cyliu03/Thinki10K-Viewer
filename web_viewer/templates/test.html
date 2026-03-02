@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API</title>
+</head>
+<body>
+    <h1>API Test Page</h1>
+    <div id="result">Loading...</div>
+    <div id="error" style="color: red;"></div>
+
+    <script>
+        console.log('Page loaded');
+        fetch('/api/models')
+            .then(response => {
+                console.log('Response:', response);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Data:', data);
+                document.getElementById('result').textContent =
+                    'Count: ' + data.count + ' | Models: ' + JSON.stringify(data.models.slice(0, 3));
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('error').textContent = 'Error: ' + error.message;
+            });
+    </script>
+</body>
+</html>

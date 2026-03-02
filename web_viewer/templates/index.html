@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thingi10K STL Viewer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Thingi10K STL Viewer</h1>
+            <div class="category-bar">
+                <button class="category-btn active" data-category="all">
+                    <span class="cat-icon">📁</span>
+                    <span class="cat-name">全部</span>
+                    <span class="cat-count">(9956)</span>
+                </button>
+            </div>
+            <div class="controls">
+                <input type="text" id="searchInput" placeholder="Search by name..." />
+                <select id="sortSelect">
+                    <option value="name">Sort by Name</option>
+                    <option value="size_asc">Size (Smallest First)</option>
+                    <option value="size_desc">Size (Largest First)</option>
+                </select>
+                <select id="filterSize">
+                    <option value="all">All Sizes</option>
+                    <option value="small">Small (< 1MB)</option>
+                    <option value="medium">Medium (1-5MB)</option>
+                    <option value="large">Large (> 5MB)</option>
+                </select>
+                <button id="refreshBtn">Refresh List</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Model List Panel -->
+            <aside class="model-list-panel">
+                <div class="panel-header">
+                    <h2>Models (<span id="modelCount">0</span>)</h2>
+                </div>
+                <div id="modelList" class="model-list">
+                    <div class="loading">Loading models...</div>
+                </div>
+            </aside>
+
+            <!-- 3D Viewer Panel -->
+            <section class="viewer-panel">
+                <div id="viewer3d" class="viewer-3d">
+                    <div class="placeholder">
+                        <p>Select a model to view</p>
+                        <p class="hint">Or click on any model in the list</p>
+                    </div>
+                </div>
+
+                <!-- Viewer Controls -->
+                <div class="viewer-controls">
+                    <button id="prevBtn" title="Previous Model (Left Arrow)">← Previous</button>
+                    <button id="nextBtn" title="Next Model (Right Arrow)">Next →</button>
+                    <button id="autoRotateBtn" title="Toggle Auto-Rotate">Auto-Rotate: OFF</button>
+                    <button id="wireframeBtn" title="Toggle Wireframe">Wireframe: OFF</button>
+                    <button id="resetViewBtn" title="Reset View">Reset View</button>
+                </div>
+
+                <!-- Model Info -->
+                <div class="model-info">
+                    <div class="info-item">
+                        <span class="label">File:</span>
+                        <span id="infoName" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Size:</span>
+                        <span id="infoSize" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Vertices:</span>
+                        <span id="infoVertices" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Triangles:</span>
+                        <span id="infoTriangles" class="value">-</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+            <span id="statusText">Ready</span>
+            <span id="statsText"></span>
+        </footer>
+    </div>
+
+    <!-- Three.js and dependencies - using ES modules -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.150.1/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- Main application -->
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
