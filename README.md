@@ -1,6 +1,6 @@
 # Thingi10K STL Web Viewer
 
-A web-based 3D STL model viewer built with Three.js and Flask, featuring category filtering and search functionality for the Thingi10K dataset.
+A web-based 3D STL model viewer built with Three.js and Flask, featuring category filtering and search functionality.
 
 ![Viewer Screenshot](https://via.placeholder.com/800x400/1a1a2e/4a9eff?text=STL+Web+Viewer)
 
@@ -15,29 +15,43 @@ A web-based 3D STL model viewer built with Three.js and Flask, featuring categor
 
 ## Quick Start
 
-### Install Dependencies
+### Option 1: Use Generated Geometric Models (Recommended for Testing)
+
+This will generate 119 geometric shapes instantly - no download required:
 
 ```bash
+# Install dependencies
 pip install flask numpy numpy-stl
-```
 
-### Start Server
+# Generate geometric models
+python generate_diverse_models.py
 
-```bash
+# Start server
 cd web_viewer
 python server.py
 ```
 
-### Open in Browser
+Then open **http://localhost:5001** and browse the "Geometric" category!
 
-Navigate to: **http://localhost:5001**
+### Option 2: Download Thingi10K Dataset
+
+For the full dataset of 10,000+ models:
+
+```bash
+# Download the dataset (~35 GB)
+python download_models.py
+
+# Start server
+cd web_viewer
+python server.py
+```
 
 ## Categories
 
 | Category | Description | Count |
 |----------|-------------|-------|
 | All 📁 | All STL models | ~10,000 |
-| Geometric 🔷 | Basic geometric shapes | 119 |
+| Geometric 🔷 | Generated geometric shapes | 119 |
 | Tiny 📌 | < 0.1 MB | ~2,500 |
 | Small 📦 | 0.1 - 1 MB | ~4,100 |
 | Medium 📪 | 1 - 5 MB | ~2,000 |
@@ -56,15 +70,16 @@ Thinki10K-Viewer/
 │       │   └── app.js      # Three.js frontend application
 │       └── css/
 │           └── style.css   # Styles
-├── stl_models/             # STL model files (not included in repo)
-├── generate_diverse_models.py  # Generate geometric models
+├── stl_models/             # STL model files (generated or downloaded)
+├── generate_diverse_models.py  # Generate 119 geometric models
+├── download_models.py      # Download Thingi10K dataset (optional)
 ├── README.md
-└── .gitignore
+└── LICENSE
 ```
 
 ## Generate Geometric Models
 
-Run the included script to generate 120+ geometric shapes:
+Run the included script to generate 119 geometric shapes instantly:
 
 ```bash
 python generate_diverse_models.py
@@ -83,6 +98,17 @@ Generated shapes include:
 - **Organic**: Mountains, eggs, hearts, vases, baskets, flowers
 - **Mechanical**: Gears, springs, DNA helix, stairs, propellers
 - **Mathematical**: Mobius strip, honeycomb, Rubik's cube
+
+## Download Full Dataset (Optional)
+
+To download the complete Thingi10K dataset:
+
+```bash
+python download_models.py
+```
+
+> **Note:** The full dataset is ~35 GB and contains 10,000+ models from Thingiverse.
+> Download time varies based on connection speed.
 
 ## API Endpoints
 
@@ -143,5 +169,5 @@ MIT License
 
 ## Acknowledgments
 
-- STL models from [Thingi10K Dataset](https://ten-things.github.io/)
+- Full dataset from [Thingi10K Dataset](https://ten-things.github.io/)
 - 3D rendering with [Three.js](https://threejs.org/)
